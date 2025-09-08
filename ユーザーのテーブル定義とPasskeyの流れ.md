@@ -21,7 +21,7 @@ erDiagram
 
     user_token {
        uuid id PK
-       date expiredAt
+       date expired_at
     }
 
     user_carts {
