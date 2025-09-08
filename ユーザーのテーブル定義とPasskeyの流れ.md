@@ -31,8 +31,8 @@ erDiagram
 
     users ||--|| user_email : ""
     users ||--|| user_profile : ""
-    users ||--|| user_carts : ""
-    users ||--|| user_favorites : ""
+    users ||--o{ user_carts : ""
+    users ||--o{ user_favorites : ""
 ```
 
 ## ゲスト登録
