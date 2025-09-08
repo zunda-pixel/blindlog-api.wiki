@@ -23,6 +23,9 @@ erDiagram
     users ||--|| user_profile : ""
 ```
 
+## ゲスト登録/ログイン
+
+
 ## 新規登録
 
 ### 要件
