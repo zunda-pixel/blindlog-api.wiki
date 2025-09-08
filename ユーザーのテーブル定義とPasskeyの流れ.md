@@ -19,20 +19,21 @@ erDiagram
         date birthday
     }
 
-    user_carts {
+    user_token {
        uuid user_id FK
-       uuid product_id FK
+       binary token
+       date expiredAt
     }
 
-    user_favorites {
+    user_carts {
        uuid user_id FK
        uuid product_id FK
     }
 
     users ||--|| user_email : ""
     users ||--|| user_profile : ""
+    users ||--|| user_token : ""
     users ||--o{ user_carts : ""
-    users ||--o{ user_favorites : ""
 ```
 
 ## ゲストログイン
