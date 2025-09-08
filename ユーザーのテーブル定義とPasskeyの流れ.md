@@ -20,8 +20,7 @@ erDiagram
     }
 
     user_token {
-       uuid user_id FK
-       binary token
+       uuid id PK
        date expiredAt
     }
 
