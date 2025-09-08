@@ -19,12 +19,44 @@ erDiagram
         date birthday
     }
 
+    user_carts {
+       uuid user_id FK
+       uuid product_id FK
+    }
+
+    user_favorites {
+       uuid user_id FK
+       uuid product_id FK
+    }
+
     users ||--|| user_email : ""
     users ||--|| user_profile : ""
+    users ||--|| user_carts : ""
+    users ||--|| user_favorites : ""
 ```
 
-## ゲスト登録/ログイン
+## ゲスト登録
 
+メールアドレス不要で、サービスを利用可能。
+カートや、お気に入りも利用可能
+
+### フロー
+
+```mermaid
+sequenceDiagram
+autonumber
+actor ユーザー
+participant フロントエンド
+participant バックエンド
+participant DB
+
+ユーザー->>フロントエンド: ゲストユーザー作成
+フロントエンド->>バックエンド: ゲストユーザー作成
+バックエンド->>DB: usersテーブルにユーザー作成
+DB->>バックエンド: ID付きのユーザーデータ
+バックエンド->>フロントエンド: ローカルにユーザーデータを保存
+フロントエンド->>ユーザー: サービス利用開始
+```
 
 ## 新規登録
 
@@ -60,7 +92,6 @@ DB->>バックエンド: ID付きのユーザーデータ
 ユーザー->>フロントエンド:Passkey登録開始
 フロントエンド->>バックエンド:Passkey用データ登録
 バックエンド->>DB:Passkey用データ登録
-
 ```
 
 ## ログイン
