@@ -21,7 +21,6 @@ erDiagram
 
     user_token {
        uuid id PK
-       date expired_at
     }
 
     user_carts {
@@ -54,7 +53,7 @@ participant DB
 フロントエンド->>バックエンド: ゲストユーザー作成
 バックエンド->>DB: usersテーブルにユーザー作成
 DB->>バックエンド: ID付きのユーザーデータ
-バックエンド->>DB: JWTトークン発行 & user_tokenテーブルにIDと有効期限を保存
+バックエンド->>DB: 秘密鍵でJWTトークン発行 & user_tokenテーブルにIDのみ保存
 バックエンド->>フロントエンド: JWTトークン
 フロントエンド->>ユーザー: サービス利用開始
 ```
