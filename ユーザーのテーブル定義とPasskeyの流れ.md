@@ -6,6 +6,12 @@ erDiagram
     users {
         uuid id PK
     }
+    
+    user_email_authorization_token {
+        uuid user_id FK
+        string token
+        date expired_at
+    }
 
     user_email {
         uuid user_id FK
@@ -19,7 +25,7 @@ erDiagram
         date birthday
     }
 
-    user_token {
+    user_session_token {
        uuid id PK
     }
 
@@ -28,9 +34,10 @@ erDiagram
        uuid product_id FK
     }
 
+    users ||--|| user_email_authorization_token : ""
     users ||--|| user_email : ""
     users ||--|| user_profile : ""
-    users ||--|| user_token : ""
+    users ||--|| user_session_token : ""
     users ||--o{ user_carts : ""
 ```
 
@@ -75,6 +82,10 @@ participant DB
 
 ユーザー->>フロントエンド: Emailを入力
 フロントエンド->>バックエンド: UserIDとEmailを送信
+バックエンド->>DB: 認証コードを発行して、DBに登録
+バックエンド->>フロントエンド: Emailに認証コードを送信
+ユーザー->>フロントエンド:認証番号確認画面に認証コードを入力
+フロントエンド->> バックエンド: UserIDとEmailを送信して、Email登録
 バックエンド->>DB: Email登録
 バックエンド->>フロントエンド: チェレンジを発行
 バックエンド->>フロントエンド: チェレンジ、UserID, Emailを元にPassKeyを登録
